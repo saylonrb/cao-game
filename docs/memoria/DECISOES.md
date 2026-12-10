@@ -3,7 +3,7 @@
 ## D-002 — Base de migrações para I0
 
 **Data:** 10/12/2026
-**Status:** escolha técnica em implementação; revisão pendente no incremento I0.
+**Status:** implementada e testada em I0; revisão pendente no PR #5.
 
 **Contexto:** o roadmap exige migração inicial que aplique e reverta em PostgreSQL de teste. O backend ainda não possui camada de persistência; a arquitetura prevê contas com apelido normalizado único, hash de senha e totais.
 
