@@ -3,7 +3,7 @@
 ## D-002 — Base de migrações para I0
 
 **Data:** 10/12/2026
-**Status:** implementada e testada em I0; revisão pendente no PR #5.
+**Status:** aprovada pelo responsável pelo produto em 10/12/2026, após revisão técnica do PR #5.
 
 **Contexto:** o roadmap exige migração inicial que aplique e reverta em PostgreSQL de teste. O backend ainda não possui camada de persistência; a arquitetura prevê contas com apelido normalizado único, hash de senha e totais.
 
@@ -11,7 +11,7 @@
 
 **Motivo:** uma migração pequena permite provar aplicação e reversão em banco real sem fixar prematuramente o modelo completo de salas e partidas. O driver explícito evita depender do padrão `psycopg2` de URLs `postgresql://` no SQLAlchemy 2.
 
-**Limite:** esta escolha não define ainda política de sessão, limite de caracteres de apelido ou algoritmo de hash; esses detalhes pertencem a I1. A migração deve ser verificada em PostgreSQL antes de encerrar I0.
+**Limite:** esta escolha não define ainda política de sessão, limite de caracteres de apelido ou algoritmo de hash; esses detalhes pertencem a I1. A migração foi aplicada e revertida em PostgreSQL local e no CI antes da integração.
 
 ## D-001 — Stack da primeira versão
 
