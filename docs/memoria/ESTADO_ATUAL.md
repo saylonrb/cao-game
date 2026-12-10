@@ -1,8 +1,8 @@
 # Estado atual — Caô!
 
-**Atualizado em:** 16/11/2026
+**Atualizado em:** 10/12/2026
 
-**Etapa:** 6 — desenvolvimento incremental; plano aprovado e base local I0 em andamento.
+**Etapa:** 6 — desenvolvimento incremental; base local I0 aprovada e em integração com `staging`.
 
 ## Marco concluído
 
@@ -10,7 +10,11 @@ Visão do produto, requisitos, stack, arquitetura e plano de execução aprovado
 
 ## Trabalho atual
 
-I0 criou a API FastAPI + Socket.IO com rota `/health`, interface React/Vite/TypeScript de apresentação, lockfiles, Compose para PostgreSQL, testes de verificação e workflow de CI. Dependências locais instaladas e verificações de código executadas; `docker compose config` passou, mas o banco não pôde ser iniciado porque o daemon Docker não estava disponível. O CI executou no GitHub e passou após a correção. Render Free + Neon Free continuam apenas candidatos ao piloto.
+I0 criou a API FastAPI + Socket.IO com rota `/health`, interface React/Vite/TypeScript de apresentação, lockfiles, Compose para PostgreSQL, migração inicial, testes de verificação e workflow de CI. Render Free + Neon Free continuam apenas candidatos ao piloto.
+
+Em 10/12/2026, as dependências foram reinstaladas a partir dos lockfiles. `uv` 0.13.13 instalou CPython 3.15.2 e os 30 pacotes do backend; `npm ci` instalou o frontend em Node.js 26.13.1/npm 11.20.0. Duas vulnerabilidades transitivas do npm (`cross-spawn` e `minimatch`) foram corrigidas apenas no `package-lock.json`; a auditoria posterior encontrou zero vulnerabilidades, inclusive após repetir `npm ci`. Ruff, pytest (1 teste), ESLint, Vitest (1 teste) e build passaram. Docker Desktop 4.102.0 e WSL 3.0.5 foram instalados e a Plataforma da Máquina Virtual foi habilitada. Em `chore/ambiente-i0`, foram adicionados Alembic, SQLAlchemy e Psycopg, a migração reversível inicial de `accounts`, testes de configuração e integração com PostgreSQL no CI. O PR #5 para `staging` passou nos dois jobs, incluindo cinco testes Python com migração aplicada e revertida em PostgreSQL de teste.
+
+Após o reinício de 10/12/2026, o Docker Desktop iniciou e `postgres:17-alpine` ficou saudável. A conexão com `cao` respondeu em PostgreSQL 17.12; `alembic upgrade head` aplicou `0001_accounts`. Em `cao_test`, os cinco testes Python passaram localmente, incluindo aplicação e reversão; a tabela `accounts` não permaneceu no banco de teste. API `/health` respondeu `ok` por HTTP e a interface Vite respondeu HTTP 200. O responsável aprovou o encaminhamento após revisão técnica do PR #5 e da D-002 em 10/12/2026. O GitHub não aceita um evento `APPROVE` da própria conta autora; o parecer ficou registrado como revisão `COMMENT` no PR. I0 está implementado, testado e aprovado para integração em `staging`.
 
 ## Decisões recentes
 
@@ -24,7 +28,7 @@ I0 criou a API FastAPI + Socket.IO com rota `/health`, interface React/Vite/Type
 
 ## Próxima tarefa
 
-Concluir I0 verificando PostgreSQL quando o daemon Docker estiver disponível; depois iniciar I1 (contas e lobby) com testes unitários e de integração. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
+Integrar o PR #5 em `staging` e iniciar I1 (contas e lobby) com testes unitários e de integração. Promover o marco estável pelo fluxo `staging` → `main`. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
 
 ## Referências
 
