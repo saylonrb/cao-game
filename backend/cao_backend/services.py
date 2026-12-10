@@ -307,12 +307,18 @@ class Store:
         name = validate_display_name(display_name)
         chosen_avatar = validate_avatar(avatar)
         with self.engine.begin() as connection:
-            room_id = connection.execute(
-                text("SELECT id FROM rooms WHERE code = :code AND phase <> 'ENCERRADA'"),
-                {"code": code},
-            ).scalar_one_or_none()
-            if not room_id:
+            room = (
+                connection.execute(
+                    text("SELECT id, phase FROM rooms WHERE code = :code FOR UPDATE"),
+                    {"code": code},
+                )
+                .mappings()
+                .first()
+            )
+            if not room or room["phase"] == "ENCERRADA":
                 raise AppError("SALA_INEXISTENTE", "Sala não encontrada ou encerrada.", 404)
+            if room["phase"] != "LOBBY":
+                raise AppError("FASE_INVALIDA", "Nome e avatar só mudam no lobby.", 409)
             result = connection.execute(
                 text(
                     "UPDATE room_members SET display_name = :name, avatar = :avatar "
@@ -321,14 +327,14 @@ class Store:
                 {
                     "name": name,
                     "avatar": chosen_avatar,
-                    "room_id": room_id,
+                    "room_id": room["id"],
                     "account_id": UUID(account["id"]),
                 },
             )
             if result.rowcount != 1:
                 raise AppError("ACESSO_NEGADO", "Você não participa desta sala.", 403)
             connection.execute(
-                text("UPDATE rooms SET version = version + 1 WHERE id = :id"), {"id": room_id}
+                text("UPDATE rooms SET version = version + 1 WHERE id = :id"), {"id": room["id"]}
             )
         return self.room(account, code)
 

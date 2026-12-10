@@ -165,6 +165,19 @@ def test_room_lobby_permissions_and_lifecycle(store: Store) -> None:
                 f"/api/rooms/{code}/me", json={"display_name": "Amigo Novo", "avatar": "gato"}
             )
             assert named.json()["members"][1]["display_name"] == "Amigo Novo"
+            with store.engine.begin() as connection:
+                connection.execute(
+                    text("UPDATE rooms SET phase = 'EM_JOGO' WHERE code = :code"), {"code": code}
+                )
+            blocked_name = await guest.patch(
+                f"/api/rooms/{code}/me", json={"display_name": "Outro Nome", "avatar": "sapo"}
+            )
+            assert blocked_name.status_code == 409
+            assert blocked_name.json()["code"] == "FASE_INVALIDA"
+            with store.engine.begin() as connection:
+                connection.execute(
+                    text("UPDATE rooms SET phase = 'LOBBY' WHERE code = :code"), {"code": code}
+                )
             assert (await owner.delete(f"/api/rooms/{code}/me")).status_code == 204
             transferred = await guest.get(f"/api/rooms/{code}")
             assert transferred.json()["owner_id"] == guest_account["id"]
