@@ -2,7 +2,7 @@
 
 Caô! é um projeto de jogo de cartas original para partidas privadas entre amigos no navegador. O projeto também serve como prática de Engenharia de Software, com descoberta de produto, requisitos verificáveis, decisões fundamentadas e desenvolvimento incremental.
 
-**Situação:** Etapa 6 — I0 integrado; I1 (contas e lobby) implementado localmente e em revisão. Partidas ainda não foram implementadas.
+**Situação:** Etapa 6 — I0 e I1 integrados em `staging`; I2 (motor isolado de regras) em desenvolvimento. Partidas ainda não estão disponíveis na interface.
 
 ## Processo
 
@@ -27,6 +27,7 @@ A passagem entre etapas depende de revisão e aprovação do responsável pelo p
 - [Arquitetura aprovada](docs/02-arquitetura/visao-arquitetural.md)
 - [Roadmap proposto](docs/03-planejamento/roadmap.md)
 - [Backlog inicial](docs/03-planejamento/backlog.md)
+- [Motor de regras I2](docs/05-implementacao/i2-motor-regras.md)
 
 ## Executar a base local
 
