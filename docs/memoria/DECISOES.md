@@ -1,5 +1,17 @@
 # Decisões do projeto — Caô!
 
+## D-003 — Contas, sessão e lobby em I1
+
+**Data:** 10/12/2026
+
+**Status:** proposta técnica em implementação na branch `feat/contas-lobby`; sujeita à revisão de I1.
+
+**Escopo e critérios:** cadastro reserva apelido normalizado; senha não é armazenada em claro; login cria sessão revogável; logout e expiração bloqueiam acesso; perfil preserva totais. Conta autenticada cria ou entra em sala por código/link; no lobby, mostra participantes, nomes, avatares, totais e opções. A 11ª entrada é recusada mesmo sob concorrência; sair transfere o responsável ao jogador mais antigo ou encerra sala vazia. Apenas o responsável pode alterar opções, e a elegibilidade para iniciar exige dois jogadores. A partida real começa em I3, com o motor de regras.
+
+**Política proposta:** apelido de 3 a 24 caracteres alfanuméricos Unicode, `_` ou `-`, normalizado com NFKC e `casefold` para unicidade; senha de 10 a 128 caracteres, hash Argon2id. Sessão de sete dias por token aleatório, cujo SHA-256 é armazenado no banco, com cookie `HttpOnly`, `SameSite=Strict` e `Secure` sob HTTPS. Requisições que alteram estado exigem origem configurada; limites locais por IP reduzem tentativas de cadastro, login e criação de salas. Códigos de convite têm dez símbolos aleatórios de um alfabeto de 32 caracteres. Na primeira versão local, o frontend usa proxy de mesma origem e consulta periódica do lobby; eventos Socket.IO e reconexão ficam para I3/I4.
+
+**Razão:** preservar as regras confirmadas sem simular uma partida antes de existir motor. As escolhas de prazo de sessão, formato de apelido e consulta do lobby são reversíveis e devem ser avaliadas na revisão de I1. Limites em memória são suficientes para a instância local única, mas a proteção contra abuso remoto será reavaliada antes do piloto.
+
 ## D-002 — Base de migrações para I0
 
 **Data:** 10/12/2026

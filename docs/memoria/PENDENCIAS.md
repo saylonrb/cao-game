@@ -1,13 +1,13 @@
 # Pendências — Caô!
 
-**Ponto de controle atual:** Etapa 6 autorizada; I0 concluído e integrado em `staging` em 10/12/2026. Hospedagem remota ainda não foi escolhida.
+**Ponto de controle atual:** Etapa 6 autorizada; I0 integrado e I1 implementado no PR #8 com CI verde, aguardando revisão. Hospedagem remota ainda não foi escolhida.
 
 ## Decisões e provas pendentes
 
-1. Implementar I1 (contas e lobby) com testes unitários e de integração, começando por cadastro/login, sessão e perfil.
+1. Revisar PR #8 de I1 para `staging` e obter aceite da política proposta D-003. A integração de I1 e o início de I2 dependem dessa revisão.
 2. Definir navegadores suportados e metas de resposta após medição; detalhar sessão, backup e monitoramento antes do piloto remoto.
 3. Avaliar Render Free + Neon Free e alternativas apenas quando houver necessidade de piloto remoto; não criar serviços ou aceitar despesas sem autorização.
-4. Na implementação, provar reconexão, recuperação após reinício, cotas de hospedagem, proteção de contas e mãos ocultas; consultar o layout parcialmente pronto no Figma quando o projeto da interface começar.
+4. Nos incrementos posteriores, provar reconexão, recuperação após reinício, cotas de hospedagem, proteção distribuída de contas e mãos ocultas; confrontar o visual com o Figma em I5.
 
 ## Para detalhamento posterior
 
