@@ -2,13 +2,15 @@
 
 **Atualizado em:** 10/12/2026
 
-**Etapa:** 6 — desenvolvimento incremental; I0 integrado, I1 implementado localmente e em revisão.
+**Etapa:** 6 — desenvolvimento incremental; I0 e I1 integrados em `staging`, I2 em desenvolvimento.
 
 ## Marco concluído
 
 Visão do produto, requisitos, stack, arquitetura e plano de execução aprovados. ADR-0001 aceito. API e interface iniciais criadas; não há contas, salas ou partidas. A base foi publicada no repositório público `saylonrb/cao-game`, com `main` e `staging`. O primeiro CI revelou uma referência inválida à action `setup-uv`; a correção foi integrada por PRs #1 e #2. Os jobs Python e TypeScript passaram no CI final de `main`.
 
 ## Trabalho atual
+
+Em 10/12/2026, o responsável aprovou I1 e a política D-003 após a revisão técnica do PR #8. Uma correção restringiu a edição de nome/avatar à fase `LOBBY`, com teste de integração; os 12 testes Python e o CI do novo commit passaram. O PR #8 foi integrado em `staging` por squash. A branch `feat/motor-regras` partiu desse commit para I2. O motor em `game.py` implementa cartas, sorteio controlado, compra, efeitos, pilhas, anúncio, denúncia e conclusão sem API ou banco. Os testes das regras cobrem composição do baralho, turnos, compra, efeitos, pilhas, reposição, faltas de anúncio, vitória e empates. A decisão técnica reversível está em D-004 e a cobertura em [I2 — Motor de regras](../05-implementacao/i2-motor-regras.md). Nenhuma partida está integrada à interface.
 
 Em 10/12/2026, a branch `feat/contas-lobby` implementou I1: cadastro/login e sessão persistida, perfil com totais, salas privadas com código/link, participantes, avatar/nome, opções do responsável, limite transacional de dez pessoas e sucessão do responsável ao sair. A migração `0002_sessions_rooms` foi aplicada ao PostgreSQL local. A interface usa o proxy `/api` e consulta periódica do lobby; Socket.IO ainda não transmite eventos. O navegador confirmou cadastro, criação de sala, alteração de opção e entrada de uma segunda conta por convite. A mensagem de elegibilidade do convidado foi corrigida após essa prova. Testes locais: Ruff passou; pytest com PostgreSQL de teste passou 12 testes; ESLint, Vitest (4 testes) e build passaram. O PR #8 para `staging` foi aberto, e os dois jobs do CI passaram. Esta implementação aguarda revisão do PR e da D-003; não há partida jogável, deploy ou validação de piloto. Componentes e regras estão em [I1 — Contas e lobby](../05-implementacao/i1-contas-lobby.md).
 
@@ -30,7 +32,7 @@ Após o reinício de 10/12/2026, o Docker Desktop iniciou e `postgres:17-alpine`
 
 ## Próxima tarefa
 
-Revisar I1 no PR para `staging`, verificar CI e decidir sobre integração. Após o aceite de I1, iniciar I2 (motor de regras) conforme o roadmap aprovado. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
+Concluir testes e revisão de I2, abrir PR para `staging` e validar CI. I3 integrará o motor ao lobby somente após I2 revisado. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
 
 ## Referências
 

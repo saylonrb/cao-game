@@ -1,10 +1,24 @@
 # Decisões do projeto — Caô!
 
+## D-004 — Motor isolado de regras em I2
+
+**Data:** 10/12/2026
+
+**Status:** proposta técnica implementada em `feat/motor-regras`, sujeita à revisão de I2.
+
+**Decisão:** representar cartas e estado em Python, sem HTTP ou PostgreSQL no motor. `start_game` recebe um sorteador injetado; em produção, I3 deverá fornecer sorteio apropriado, enquanto testes usam semente fixa. Ações alteram um estado de partida em ordem única, preservando as regras de compra, efeitos, pilha, anúncio, denúncia e conclusão. A carta comprada em turno comum pode ser jogada imediatamente ou mantida com passe; nenhuma outra carta pode ser jogada após essa compra. Faltas de anúncio são rastreadas por jogador até a próxima jogada dele ou uma denúncia válida. A classificação dá posição 1 ao vencedor e compartilha posições entre os demais com a mesma quantidade de cartas.
+
+**Razão:** manter a regra de negócio testável sem rede e tornar reproduzíveis baralho, primeiro turno e reposição. O estado mutável é local a uma partida; I3 deverá serializar e gravar cada transição aceita antes de confirmar ao cliente, conforme ADR-0001. O motor ainda não decide sobre comandos duplicados, reconexão ou acesso a mãos; essas responsabilidades serão integradas em I3/I4.
+
+## Aceite de D-003 e I1
+
+Em 10/12/2026, após a revisão do PR #8, o responsável aprovou avançar. O PR foi integrado em `staging` com CI verde. A política D-003 fica aceita para I1 local; proteção distribuída, medição e configuração remota continuam pendentes antes do piloto.
+
 ## D-003 — Contas, sessão e lobby em I1
 
 **Data:** 10/12/2026
 
-**Status:** proposta técnica em implementação na branch `feat/contas-lobby`; sujeita à revisão de I1.
+**Status:** aceita para I1 local pelo responsável em 10/12/2026, após revisão do PR #8.
 
 **Escopo e critérios:** cadastro reserva apelido normalizado; senha não é armazenada em claro; login cria sessão revogável; logout e expiração bloqueiam acesso; perfil preserva totais. Conta autenticada cria ou entra em sala por código/link; no lobby, mostra participantes, nomes, avatares, totais e opções. A 11ª entrada é recusada mesmo sob concorrência; sair transfere o responsável ao jogador mais antigo ou encerra sala vazia. Apenas o responsável pode alterar opções, e a elegibilidade para iniciar exige dois jogadores. A partida real começa em I3, com o motor de regras.
 

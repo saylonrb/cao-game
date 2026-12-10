@@ -1,6 +1,6 @@
 # I1 — Contas e lobby
 
-**Estado em 10/12/2026:** implementado e testado localmente; PR #8 com CI verde, aguardando revisão antes da integração em `staging`. Esta entrega não inicia partidas.
+**Estado em 10/12/2026:** implementado, testado e integrado em `staging` pelo PR #8 após revisão e CI verde. Esta entrega não inicia partidas.
 
 ## Critérios de aceitação
 
