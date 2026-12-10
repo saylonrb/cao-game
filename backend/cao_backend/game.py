@@ -269,4 +269,5 @@ def denounce(game: Game, player: str, offender: str, rng: Random) -> None:
         raise AppError("DENUNCIA_INVALIDA", "Você não pode denunciar sua própria falta.", 409)
     game.hands[offender].extend(_draw_cards(game, 1, rng))
     game.fault_players.remove(offender)
-    game.announced_for = None
+    if game.announced_for == offender:
+        game.announced_for = None

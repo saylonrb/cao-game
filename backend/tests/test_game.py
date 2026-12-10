@@ -230,6 +230,19 @@ def test_fault_expires_when_offender_plays_again() -> None:
     assert "a" not in state.fault_players
 
 
+def test_denouncing_another_player_preserves_current_announcement() -> None:
+    state = game({"a": [Card("NUM", B, 1)],
+                  "b": [Card("NUM", R, 2), Card("NUM", G, 3)],
+                  "c": [Card("NUM", B, 4)]}, draw_pile=[Card("NUM", Y, 9)])
+    state.current_index = 1
+    state.fault_players.add("a")
+    announce(state, "b")
+    denounce(state, "c", "a", Random(1))
+    assert state.announced_for == "b"
+    play(state, "b", 0)
+    assert "b" not in state.fault_players
+
+
 def test_draw_recycles_discard_then_adds_new_deck() -> None:
     state = game(
         {"a": [Card("NUM", B, 1)], "b": [Card("NUM", G, 2)]},
