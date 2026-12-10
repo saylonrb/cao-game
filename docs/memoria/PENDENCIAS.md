@@ -5,7 +5,7 @@
 ## Decisões e provas pendentes
 
 1. Reiniciar o Windows para aplicar a Plataforma da Máquina Virtual habilitada em 10/12/2026 (DISM código 3010), iniciar o daemon Docker Desktop e então iniciar PostgreSQL local, verificar conexão e aplicar/reverter a migração inicial de `accounts` em banco de teste. `docker compose config --quiet` passou; a migração compilou sem conexão, mas a execução local ainda não foi testada.
-2. Verificar o CI com serviço PostgreSQL na branch de I0 e revisar D-002 antes de marcar a base como concluída.
+2. Revisar o PR #5 e D-002 antes de marcar a base como concluída. O CI passou em 10/12/2026 com PostgreSQL de teste e cinco testes Python, incluindo aplicação e reversão da migração.
 3. Implementar I1 (contas e lobby) com testes unitários e de integração; o CI remoto da base anterior passou após a correção por PRs #1 e #2.
 4. Definir navegadores suportados e metas de resposta após medição; detalhar sessão, backup e monitoramento antes do piloto remoto.
 5. Avaliar Render Free + Neon Free e alternativas apenas quando houver necessidade de piloto remoto; não criar serviços ou aceitar despesas sem autorização.
