@@ -28,6 +28,9 @@ def test_initial_migration_upgrades_and_downgrades(monkeypatch: pytest.MonkeyPat
     try:
         command.upgrade(config, "head")
         assert inspect(engine).has_table("accounts")
+        assert inspect(engine).has_table("sessions")
+        assert inspect(engine).has_table("rooms")
+        assert inspect(engine).has_table("room_members")
 
         with engine.begin() as connection:
             connection.execute(

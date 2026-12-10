@@ -2,13 +2,15 @@
 
 **Atualizado em:** 10/12/2026
 
-**Etapa:** 6 — desenvolvimento incremental; I0 concluído, I1 é o próximo incremento.
+**Etapa:** 6 — desenvolvimento incremental; I0 integrado, I1 implementado localmente e em revisão.
 
 ## Marco concluído
 
 Visão do produto, requisitos, stack, arquitetura e plano de execução aprovados. ADR-0001 aceito. API e interface iniciais criadas; não há contas, salas ou partidas. A base foi publicada no repositório público `saylonrb/cao-game`, com `main` e `staging`. O primeiro CI revelou uma referência inválida à action `setup-uv`; a correção foi integrada por PRs #1 e #2. Os jobs Python e TypeScript passaram no CI final de `main`.
 
 ## Trabalho atual
+
+Em 10/12/2026, a branch `feat/contas-lobby` implementou I1: cadastro/login e sessão persistida, perfil com totais, salas privadas com código/link, participantes, avatar/nome, opções do responsável, limite transacional de dez pessoas e sucessão do responsável ao sair. A migração `0002_sessions_rooms` foi aplicada ao PostgreSQL local. A interface usa o proxy `/api` e consulta periódica do lobby; Socket.IO ainda não transmite eventos. O navegador confirmou cadastro, criação de sala, alteração de opção e entrada de uma segunda conta por convite. A mensagem de elegibilidade do convidado foi corrigida após essa prova. Testes locais: Ruff passou; pytest com PostgreSQL de teste passou 12 testes; ESLint, Vitest (4 testes) e build passaram. Esta implementação aguarda revisão no PR e CI; não há partida jogável, deploy ou validação de piloto. Componentes e regras estão em [I1 — Contas e lobby](../05-implementacao/i1-contas-lobby.md).
 
 I0 criou a API FastAPI + Socket.IO com rota `/health`, interface React/Vite/TypeScript de apresentação, lockfiles, Compose para PostgreSQL, migração inicial, testes de verificação e workflow de CI. Render Free + Neon Free continuam apenas candidatos ao piloto.
 
@@ -28,7 +30,7 @@ Após o reinício de 10/12/2026, o Docker Desktop iniciou e `postgres:17-alpine`
 
 ## Próxima tarefa
 
-Iniciar I1 (contas e lobby) com testes unitários e de integração, começando por cadastro/login, sessão e perfil. Seguir o fluxo `staging` → `main` para marcos estáveis. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
+Revisar I1 no PR para `staging`, verificar CI e decidir sobre integração. Após o aceite de I1, iniciar I2 (motor de regras) conforme o roadmap aprovado. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
 
 ## Referências
 
