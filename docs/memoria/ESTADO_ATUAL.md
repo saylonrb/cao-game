@@ -1,6 +1,6 @@
 # Estado atual — Caô!
 
-**Atualizado em:** 16/11/2026
+**Atualizado em:** 10/12/2026
 
 **Etapa:** 6 — desenvolvimento incremental; plano aprovado e base local I0 em andamento.
 
@@ -11,6 +11,8 @@ Visão do produto, requisitos, stack, arquitetura e plano de execução aprovado
 ## Trabalho atual
 
 I0 criou a API FastAPI + Socket.IO com rota `/health`, interface React/Vite/TypeScript de apresentação, lockfiles, Compose para PostgreSQL, testes de verificação e workflow de CI. Dependências locais instaladas e verificações de código executadas; `docker compose config` passou, mas o banco não pôde ser iniciado porque o daemon Docker não estava disponível. O CI executou no GitHub e passou após a correção. Render Free + Neon Free continuam apenas candidatos ao piloto.
+
+Em 10/12/2026, as dependências foram reinstaladas a partir dos lockfiles. `uv` 0.13.13 instalou CPython 3.15.2 e os 30 pacotes do backend; `npm ci` instalou o frontend em Node.js 26.13.1/npm 11.20.0. Duas vulnerabilidades transitivas do npm (`cross-spawn` e `minimatch`) foram corrigidas apenas no `package-lock.json`; a auditoria posterior encontrou zero vulnerabilidades, inclusive após repetir `npm ci`. Ruff, pytest (1 teste), ESLint, Vitest (1 teste) e build passaram. Docker Desktop 4.102.0 e WSL 3.0.5 foram instalados, `docker compose config --quiet` passou e a Plataforma da Máquina Virtual foi habilitada. O Windows solicitou reinício (DISM código 3010). Em `chore/ambiente-i0`, foram adicionados Alembic, SQLAlchemy e Psycopg, a migração reversível inicial de `accounts`, testes de configuração e integração com PostgreSQL no CI. A migração compilou em modo SQL; o teste de banco foi pulado localmente, pois o daemon não iniciou. I0 permanece em andamento até prova local e remota.
 
 ## Decisões recentes
 
@@ -24,7 +26,7 @@ I0 criou a API FastAPI + Socket.IO com rota `/health`, interface React/Vite/Type
 
 ## Próxima tarefa
 
-Concluir I0 verificando PostgreSQL quando o daemon Docker estiver disponível; depois iniciar I1 (contas e lobby) com testes unitários e de integração. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
+Após reiniciar o Windows, iniciar o daemon Docker e verificar PostgreSQL local, conexão e aplicação/reversão da migração. Verificar o CI com PostgreSQL antes de concluir I0. Depois iniciar I1 (contas e lobby) com testes unitários e de integração. O responsável autorizou commits, push de branches e abertura de PRs neste repositório em 16/11/2026. Antes de qualquer piloto remoto, validar reinícios, reconexão, cotas, backup e segurança.
 
 ## Referências
 

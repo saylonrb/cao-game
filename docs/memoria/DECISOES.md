@@ -1,4 +1,17 @@
-# Decisões aprovadas — Caô!
+# Decisões do projeto — Caô!
+
+## D-002 — Base de migrações para I0
+
+**Data:** 10/12/2026
+**Status:** escolha técnica em implementação; revisão pendente no incremento I0.
+
+**Contexto:** o roadmap exige migração inicial que aplique e reverta em PostgreSQL de teste. O backend ainda não possui camada de persistência; a arquitetura prevê contas com apelido normalizado único, hash de senha e totais.
+
+**Decisão técnica:** usar Alembic com SQLAlchemy e driver Psycopg 3. A URL do banco virá de `DATABASE_URL`, sem credenciais nos arquivos versionados. A primeira migração cria apenas `accounts`, com identificador UUID, apelido original e chave normalizada única, hash de senha e totais não negativos. Entidades de sessão, sala e partida serão migradas junto dos respectivos fluxos, quando seus detalhes forem definidos.
+
+**Motivo:** uma migração pequena permite provar aplicação e reversão em banco real sem fixar prematuramente o modelo completo de salas e partidas. O driver explícito evita depender do padrão `psycopg2` de URLs `postgresql://` no SQLAlchemy 2.
+
+**Limite:** esta escolha não define ainda política de sessão, limite de caracteres de apelido ou algoritmo de hash; esses detalhes pertencem a I1. A migração deve ser verificada em PostgreSQL antes de encerrar I0.
 
 ## D-001 — Stack da primeira versão
 
