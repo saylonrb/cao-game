@@ -1,6 +1,6 @@
 # I2 — Motor de regras
 
-**Estado em 10/12/2026:** implementado e testado na branch `feat/motor-regras`. Motor isolado da rede e do banco; revisão e CI necessários antes da integração em `staging`.
+**Estado em 10/12/2026:** implementado e testado no PR #9, com CI verde; aguarda revisão antes da integração em `staging`. Motor isolado da rede e do banco.
 
 ## Critérios e cobertura
 
