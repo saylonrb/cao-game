@@ -2,7 +2,7 @@
 
 **Data:** 16/11/2026
 
-**Status:** aprovado pelo responsável pelo produto em 16/11/2026; I0 em andamento.
+**Status:** aprovado pelo responsável pelo produto em 16/11/2026; I0 concluído em 10/12/2026, I1 é o próximo incremento.
 
 **Base:** [requisitos](../01-requisitos/requisitos.md), [arquitetura aprovada](../02-arquitetura/visao-arquitetural.md), [ADR-0001](../02-arquitetura/adr/0001-estado-autoritativo.md).
 
